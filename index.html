@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi AR Web</title>
+    <style>
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; }
+        canvas { width: 100%; height: 100%; display: block; }
+    </style>
+</head>
+<body>
+    <canvas id="canvas-ar"></canvas>
+
+    <script src="https://releases.camera-kit.snapchat.com/v1/sdk.js"></script>
+    
+    <script>
+        // CONFIGURACIÓN: Pega tus datos aquí
+        const API_TOKEN = eyJhbGciOiJIUzI1NiIsImtpZCI6IkNhbnZhc1MyU0hNQUNQcm9kIiwidHlwIjoiSldUIn0.eyJhdWQiOiJjYW52YXMtY2FudmFzYXBpIiwiaXNzIjoiY2FudmFzLXMyc3Rva2VuIiwibmJmIjoxNzY3NTQ3NDI5LCJzdWIiOiI3ZTYwZTE5Ni04OTVjLTQ5ODQtOWYwZi1mYjUyYWIyZDg0Yjh-U1RBR0lOR341MTEzMWQ0Mi03OWEyLTRkZDQtOGMyMC0xZDQzNWI2NTE2MzQifQ.xf7Xp2MU05X4r8Ia4b2ExY2x6hu8ws4e3uuXwtIULi0;
+        const LENS_ID = 8bd8b800-129c-4326-9dc7-870e4efc90bf;
+
+        async function iniciarAR() {
+            try {
+                const kit = await bootstrapCameraKit({ apiToken: API_TOKEN });
+                const canvas = document.getElementById('canvas-ar');
+                const session = await kit.createSession(canvas);
+                
+                // Pedir permiso de cámara
+                await session.play('video'); 
+
+                // Cargar el lente
+                const lens = await kit.lenses.repository.loadLens(LENS_ID);
+                await session.applyLens(lens);
+                
+                console.log("Lente cargado con éxito");
+            } catch (error) {
+                console.error("Error al iniciar AR:", error);
+                alert("Asegúrate de estar en el dominio autorizado y dar permisos de cámara.");
+            }
+        }
+
+        iniciarAR();
+    </script>
+</body>
+</html>
